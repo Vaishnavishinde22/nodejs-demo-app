@@ -1,3 +1,4 @@
+
 name: Node.js CI/CD Pipeline
 
 on:
@@ -8,12 +9,12 @@ on:
 jobs:
 
   build:
-    name: Test and Build
+    name: Test and Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -24,20 +25,20 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Run Tests
+      - name: Run Application Tests
         run: npm test
 
       - name: Build Docker Image
         run: docker build -t nodejs-demo-app .
 
   deploy:
-    name: Deploy to Docker Hub
+    name: Push Image to Docker Hub
     needs: build
     runs-on: ubuntu-latest
 
     steps:
 
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Login to Docker Hub
